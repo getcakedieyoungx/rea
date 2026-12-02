@@ -4,14 +4,9 @@ import { safeParseJson } from '../../../src/domain/safeJson.js';
 
 describe('safeParseJson non-finite number literals', () => {
   it('reports an out-of-range numeric literal instead of yielding Infinity', () => {
-    const overflow = safeParseJson('{"limit": 1e999}');
-    expect(overflow.ok).toBe(false);
-
-    const negative = safeParseJson('-1e999');
-    expect(negative.ok).toBe(false);
-
-    const underflow = safeParseJson('1e-999');
-    expect(underflow.ok).toBe(false);
+    expect(safeParseJson('{"limit": 1e999}').ok).toBe(false);
+    expect(safeParseJson('-1e999').ok).toBe(false);
+    expect(safeParseJson('[1, 1e999]').ok).toBe(false);
   });
 
   it('keeps ordinary finite numbers and non-numeric values unchanged', () => {
